@@ -1,0 +1,12 @@
+# Cricket ball detection dataset (YOLOv8 format)
+# Download from Roboflow Universe: https://universe.roboflow.com (search "cricket ball")
+# Export as YOLOv8 format, unzip into models/training/data/
+
+path: models/training/data
+train: images/train
+val: images/val
+test: images/test
+
+nc: 1
+names:
+  - cricket_ball

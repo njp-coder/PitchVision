@@ -1,0 +1,27 @@
+name: Smoke Test
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get install -y libgl1-mesa-glx libglib2.0-0
+          pip install -r requirements.txt
+
+      - name: Download base YOLOv8 weights
+        run: python models/download_weights.py --model yolov8n
+
+      - name: Run inference smoke test
+        run: pytest tests/smoke/ -v -m smoke --tb=short

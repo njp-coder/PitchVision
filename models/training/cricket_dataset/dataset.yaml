@@ -1,0 +1,6 @@
+path: /Users/nagajyothiprakash/Documents/cricket-ball-analytics/models/training/cricket_dataset
+train: train/images
+val: valid/images
+test: test/images
+nc: 1
+names: ['cricket_ball']

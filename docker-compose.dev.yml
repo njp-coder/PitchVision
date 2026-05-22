@@ -1,0 +1,21 @@
+services:
+  api:
+    command: uvicorn api_gateway.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - .:/app
+    environment:
+      - PITCHVISION_ENV=development
+
+  worker:
+    volumes:
+      - .:/app
+
+  frontend:
+    build:
+      context: ./frontend_dashboard
+      dockerfile: Dockerfile.frontend.dev
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend_dashboard:/app
+      - /app/node_modules

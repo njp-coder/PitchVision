@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+
+# Models / large files
+*.pt
+*.onnx
+*.engine
+models/training/data/
+data/
+
+# Output
+output/
+*.mp4
+*.avi
+!tests/fixtures/*.mp4
+
+# Env
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Node
+frontend_dashboard/node_modules/
+frontend_dashboard/dist/
+frontend_dashboard/.env
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
+
+# Ruff
+.ruff_cache/
